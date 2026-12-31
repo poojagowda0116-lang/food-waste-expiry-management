@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Food Waste Reduction and Expiry Management System</title>
+<meta name="claude:search" content="A food inventory web app with a dashboard, expiry alerts, donation records and waste reports. Add food items, mark them used, sold, donated or wasted, and see charts built from those records. Green and white layout with a sidebar.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+<form class="box" id="login">
+<h1>FoodSaver</h1><p>Food Waste Reduction and Expiry Management System</p>
+<label>Username<input id="user" autocomplete="username" required></label>
+<label>Password<input id="pass" type="password" autocomplete="current-password" required></label>
+<button class="go">Log in</button><button type="button" id="register">Create account</button>
+<p id="lerr" class="Expired" role="alert"></p>
+</form>
+<header><strong>FoodSaver</strong><nav><a href="#items">Food items</a><a href="#donations">Donations</a><a href="#reports">Reports</a></nav><span><button class="go" data-open>Add food</button> <button id="logout">Log out</button></span></header>
+<main>
+<div id="note" role="status"></div>
+<section id="items">
+<div class="hero"><h1>Food Waste Reduction and Expiry Management System</h1><p>Record your food, get alerts before it expires, and use or donate it instead of throwing it away.</p><button data-open>+ Add food item</button><button class="alt" id="sample">Load sample data</button></div>
+<div class="cards" id="cards"></div>
+<h2>Your food items</h2>
+<div class="grid"><input id="q" placeholder="Search by name" aria-label="Search"><select id="fc" aria-label="Category"></select></div>
+<select id="fs" hidden><option value=""></option><option>Fresh</option><option>Soon</option><option>Expired</option></select>
+<div class="pills" id="pills"><button class="on" data-s="">All</button><button data-s="Fresh">Fresh</button><button data-s="Soon">Expiring Soon</button><button data-s="Expired">Expired</button></div>
+<div class="box" id="inv"></div>
+<h2>Waste breakdown</h2>
+<div class="box"><h2>Stock status</h2><div class="dist" id="dist"></div><div id="legend"></div></div>
+<div class="box"><h2>Usage records</h2><div id="chart"></div></div>
+<div class="box"><h2>Items by category</h2><div id="cats"></div></div>
+<div class="box"><h2>Use-up ideas</h2><div id="tips"></div></div>
+</section>
+
+<section id="donations">
+<div class="box"><h2>Available for donation</h2><div id="avail"></div></div>
+<div class="box"><h2>Donation history</h2><div id="history"></div></div>
+</section>
+
+<section id="reports">
+<div class="box grid"><label>Report<select id="type"><option value="act">Food usage and waste</option><option value="inv">Inventory</option><option value="ex">Expiry</option><option value="don">Donation</option></select></label><label>Period (for usage and donation)<select id="period"><option value="0">Daily (today)</option><option value="6">Weekly (7 days)</option><option value="29" selected>Monthly (30 days)</option></select></label></div>
+<div class="box"><div id="report"></div></div>
+</section>
+</main>
+
+<dialog id="addDlg"><h2 id="addTitle">Add food item</h2>
+<form class="grid" id="form">
+<label>Food name<input id="name" required maxlength="40"></label>
+<label>Category<select id="cat"><option>Dairy</option><option>Fruits</option><option>Vegetables</option><option>Grains</option><option>Bakery</option><option>Cooked food</option><option>Packaged</option></select></label>
+<label>Quantity<input id="qty" type="number" min="0.01" step="0.01" required></label>
+<label>Unit<select id="unit"><option>kg</option><option>g</option><option>L</option><option>mL</option><option>pieces</option><option>packs</option></select></label>
+<label>Purchase date<input id="buy" type="date" required></label>
+<label>Expiry date<input id="exp" type="date" required></label>
+<button class="go" id="saveBtn">Add item</button><button type="button" id="cancel">Cancel</button>
+<p id="ferr" class="Expired" role="alert"></p>
+</form>
+</dialog>
+
+<dialog id="dlg"><form id="act">
+<h2 id="actTitle"></h2>
+<label>Mark as<select id="kind"></select></label>
+<label>Quantity<input id="aq" type="number" step="0.01" min="0.01" required></label>
+<div id="who"><label>Recipient or organization<input id="org"></label><label>Contact (optional)<input id="contact"></label></div>
+<p id="err" class="Expired"></p>
+<button class="go">Save record</button> <button type="button" id="close">Cancel</button>
+</form></dialog>
+<div id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
